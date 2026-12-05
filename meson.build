@@ -39,9 +39,22 @@ sqlite_dep = declare_dependency(
   ),
 )
 
-cloud_include_dirs += shared_include_dirs + shared_linux_include_dirs + include_directories('src')
+cloud_include_dirs = [
+  cloud_include_dirs,
+  shared_include_dirs,
+  shared_linux_include_dirs,
+  include_directories('src'),
+]
 
-cloud_gtk_include_dirs = cloud_include_dirs
+cloud_qt_include_dirs = [
+  include_directories('src/qt'),
+  shared_qt_include_dirs,
+]
+
+cloud_gtk_include_dirs = [
+  include_directories('src/gtk'),
+  shared_gtk_include_dirs,
+]
 
 core_sources = files(
   'src/linux_platform_utils.cpp',
@@ -53,13 +66,33 @@ core_sources = files(
 cloud_sources += shared_sources_without_sqlite + shared_linux_sources + shared_gtk_sources + core_sources
 
 cloud_gtk_sources = files(
-  'src/gtk_network_provider.cpp',
-  'src/gtk_network_provider.h',
+  'src/gtk/gtk_network_provider.cpp',
+  'src/gtk/gtk_network_provider.h',
 )
 
 cloud_qt_sources = files(
-  'src/qt_network_provider.cpp',
-  'src/qt_network_provider.h',
+  'src/qt/qt_network_provider.cpp',
+  'src/qt/qt_network_provider.h',
+)
+
+cloud_qml_binding_include_dirs = include_directories(
+  'bindings/qml',
+)
+
+cloud_qml_binding_sources = files(
+  'bindings/qml/QmlCachedState.cpp',
+  'bindings/qml/QmlCachedState.h',
+  'bindings/qml/QmlCore.cpp',
+  'bindings/qml/QmlCore.h',
+  'bindings/qml/QmlItemManager.cpp',
+  'bindings/qml/QmlItemManager.h',
+  'bindings/qml/QmlSettings.cpp',
+  'bindings/qml/QmlSettings.h',
+  'bindings/qml/QmlEventCode.h',
+  'bindings/qml/QmlItemListModel.cpp',
+  'bindings/qml/QmlItemListModel.h',
+  'bindings/qml/QmlNotifier.cpp',
+  'bindings/qml/QmlNotifier.h',
 )
 
 cloud_gtk_deps = [

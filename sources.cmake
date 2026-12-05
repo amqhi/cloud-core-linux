@@ -22,16 +22,48 @@ list(APPEND CLOUD_SOURCES
     ${SHARED_LINUX_SOURCES}
 )
 
+set(CLOUD_QT_INCLUDE_DIRS
+    ${CMAKE_CURRENT_LIST_DIR}/src/qt
+    ${SHARED_QT_INCLUDE_DIRS}
+)
+
+set(CLOUD_GTK_INCLUDE_DIRS
+    ${CMAKE_CURRENT_LIST_DIR}/src/gtk
+    ${SHARED_GTK_INCLUDE_DIRS}
+)
+
 set(CLOUD_QT_SOURCES
-    ${CMAKE_CURRENT_LIST_DIR}/src/qt_network_provider.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/qt_network_provider.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/qt/qt_network_provider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/qt/qt_network_provider.h
     ${SHARED_QT_SOURCES}
 )
 
 set(CLOUD_GTK_SOURCES
-    ${CMAKE_CURRENT_LIST_DIR}/src/gtk_network_provider.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/gtk_network_provider.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/gtk/gtk_network_provider.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/gtk/gtk_network_provider.h
     ${SHARED_GTK_SOURCES}
+)
+
+set(CLOUD_QML_BINDING_INCLUDE_DIRS
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml
+    ${SHARED_QML_INCLUDE_DIRS}
+)
+
+set(CLOUD_QML_BINDING_SOURCES
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCachedState.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCachedState.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCore.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCore.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemManager.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemManager.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlSettings.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlSettings.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlEventCode.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemListModel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemListModel.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlNotifier.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlNotifier.h
+    ${SHARED_QML_SOURCES}
 )
 
 function(find_cloud_qt_dependencies)
