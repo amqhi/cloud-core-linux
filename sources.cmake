@@ -54,15 +54,15 @@ set(CLOUD_QML_BINDING_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCachedState.h
     ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCore.cpp
     ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCore.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemManager.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemManager.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlSettings.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlSettings.h
     ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlEventCode.h
     ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemListModel.cpp
     ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemListModel.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemManager.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemManager.h
     ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlNotifier.cpp
     ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlNotifier.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlSettings.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlSettings.h
     ${SHARED_QML_SOURCES}
 )
 

@@ -9,15 +9,23 @@ ROOT_DIR = pathlib.Path(__file__).parent.parent.resolve()
 
 def get_shared_definitions():
     """Return the shared sources and include paths."""
+
+    def _sources(base_dir: Path, extensions: tuple[str, ...] = (".cpp", ".h", ".hpp", ".c")) -> list[Path]:
+        """Collect matching source and header files in base_dir in sorted order."""
+        if not base_dir.exists():
+            return []
+        return sorted(
+            path
+            for path in base_dir.iterdir()
+            if path.is_file() and path.suffix in extensions
+        )
+
     return {
         "include_dirs": [
             ROOT_DIR / "src",
             ],
         "sources": [
-            ROOT_DIR / "src" / "linux_platform_utils.cpp",
-            ROOT_DIR / "src" / "linux_platform_utils.h",
-            ROOT_DIR / "src" / "linux_secure_storage_provider.cpp",
-            ROOT_DIR / "src" / "linux_secure_storage_provider.h",
+            *_sources(ROOT_DIR / "src"),
             ],
         "qt_include_dirs": [
             ROOT_DIR / "src" / "qt",
@@ -26,30 +34,16 @@ def get_shared_definitions():
             ROOT_DIR / "src" / "gtk",
             ],
         "qt_sources": [
-            ROOT_DIR / "src" / "qt" / "qt_network_provider.cpp",
-            ROOT_DIR / "src" / "qt" / "qt_network_provider.h",
+            *_sources(ROOT_DIR / "src" / "qt"),
             ],
         "gtk_sources": [
-            ROOT_DIR / "src" / "gtk" / "gtk_network_provider.cpp",
-            ROOT_DIR / "src" / "gtk" / "gtk_network_provider.h",
+            *_sources(ROOT_DIR / "src" / "gtk"),
             ],
         "qml_include_dirs": [
             ROOT_DIR / "bindings" / "qml",
             ],
         "qml_sources": [
-            ROOT_DIR / "bindings" / "qml" / "QmlCachedState.cpp",
-            ROOT_DIR / "bindings" / "qml" / "QmlCachedState.h",
-            ROOT_DIR / "bindings" / "qml" / "QmlCore.cpp",
-            ROOT_DIR / "bindings" / "qml" / "QmlCore.h",
-            ROOT_DIR / "bindings" / "qml" / "QmlItemManager.cpp",
-            ROOT_DIR / "bindings" / "qml" / "QmlItemManager.h",
-            ROOT_DIR / "bindings" / "qml" / "QmlSettings.cpp",
-            ROOT_DIR / "bindings" / "qml" / "QmlSettings.h",
-            ROOT_DIR / "bindings" / "qml" / "QmlEventCode.h",
-            ROOT_DIR / "bindings" / "qml" / "QmlItemListModel.cpp",
-            ROOT_DIR / "bindings" / "qml" / "QmlItemListModel.h",
-            ROOT_DIR / "bindings" / "qml" / "QmlNotifier.cpp",
-            ROOT_DIR / "bindings" / "qml" / "QmlNotifier.h",
+            *_sources(ROOT_DIR / "bindings" / "qml"),
             ],
     }
 
