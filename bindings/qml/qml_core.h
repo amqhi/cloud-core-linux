@@ -8,9 +8,9 @@
 #include <QVariantList>
 #include <QVariantMap>
 #include "core.h"
-#include "QmlCachedState.h"
-#include "QmlItemManager.h"
-#include "QmlSettings.h"
+#include "qml_cached_state.h"
+#include "qml_item_manager.h"
+#include "qml_settings.h"
 
 class QmlCore : public QObject
 {

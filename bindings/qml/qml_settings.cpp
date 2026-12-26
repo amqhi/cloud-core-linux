@@ -1,6 +1,6 @@
-#include "QmlSettings.h"
+#include "qml_settings.h"
 
-#include "QmlCore.h"
+#include "qml_core.h"
 #include "settings.h"
 
 Settings& QmlSettings::settings() const

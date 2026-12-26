@@ -50,19 +50,19 @@ set(CLOUD_QML_BINDING_INCLUDE_DIRS
 )
 
 set(CLOUD_QML_BINDING_SOURCES
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCachedState.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCachedState.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCore.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlCore.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlEventCode.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemListModel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemListModel.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemManager.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlItemManager.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlNotifier.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlNotifier.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlSettings.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/QmlSettings.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_cached_state.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_cached_state.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_core.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_core.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_event_code.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_item_list_model.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_item_list_model.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_item_manager.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_item_manager.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_notifier.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_notifier.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_settings.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/qml/qml_settings.h
     ${SHARED_QML_SOURCES}
 )
 

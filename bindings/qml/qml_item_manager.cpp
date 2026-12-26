@@ -1,11 +1,11 @@
-#include "QmlItemManager.h"
+#include "qml_item_manager.h"
 
 #include <QDesktopServices>
 #include <QDir>
 #include <QFileInfo>
 #include <QStandardPaths>
 
-#include "QmlCore.h"
+#include "qml_core.h"
 #include "qt_file_metadata.h"
 #include "qt_folder_metadata.h"
 #include "qt_item.h"
@@ -14,6 +14,7 @@
 
 #include <vector>
 
+#include "async_executor.h"
 #include "qt_file_utils.h"
 
 namespace
@@ -76,13 +77,29 @@ void QmlItemManager::openFileFromUrl(const QString& url)
 void QmlItemManager::createFile(const QUuid& parentId, const QUrl& selectedFile) const
 {
     QString localPath = selectedFile.toLocalFile();
-    QString tempPath = QtFileUtils::copyFileToTemp(localPath);
-    const QString name = QFileInfo(localPath).fileName();
-    ItemAttributes itemAttributes;
-    itemAttributes.name = name.toStdString();
-    itemAttributes.parent_id = fromQUuid(parentId);
+    // QString tempPath = QtFileUtils::copyFileToTemp(localPath);
+    // const QString name = QFileInfo(localPath).fileName();
+    // ItemAttributes itemAttributes;
+    // itemAttributes.name = name.toStdString();
+    // itemAttributes.parent_id = fromQUuid(parentId);
+    //
+    // itemManager().create_file(itemAttributes, tempPath.toStdString());
 
-    itemManager().create_file(itemAttributes, tempPath.toStdString());
+    AsyncExecutor::instance().execute([this, localPath, parentId]()
+  {
+      QString tempPath = QtFileUtils::copyFileToTemp(localPath);
+  const QString name = QFileInfo(localPath).fileName();
+  ItemAttributes itemAttributes;
+  itemAttributes.name = name.toStdString();
+  itemAttributes.parent_id = fromQUuid(parentId);
+
+      std::string tempPathStd = tempPath.toStdString();
+
+      post_to_main([this, itemAttributes, tempPathStd]()
+      {
+          itemManager().create_file(itemAttributes, tempPathStd);
+      });
+  });
 }
 
 void QmlItemManager::exportFile(const QUuid& itemId, const QUrl& selectedFile) const

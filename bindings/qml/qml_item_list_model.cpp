@@ -1,4 +1,4 @@
-#include "QmlItemListModel.h"
+#include "qml_item_list_model.h"
 
 #include <QColor>
 #include <QFileInfo>
@@ -7,8 +7,8 @@
 #include <cctype>
 #include <iterator>
 
-#include "QmlCore.h"
-#include "QmlNotifier.h"
+#include "qml_core.h"
+#include "qml_notifier.h"
 #include "qt_uuid.h"
 #include "folder_metadata.h"
 #include "item.h"

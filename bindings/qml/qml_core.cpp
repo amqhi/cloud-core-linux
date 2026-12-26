@@ -1,4 +1,4 @@
-#include "QmlCore.h"
+#include "qml_core.h"
 
 #include "core.h"
 

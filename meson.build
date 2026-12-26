@@ -80,19 +80,19 @@ cloud_qml_binding_include_dirs = include_directories(
 )
 
 cloud_qml_binding_sources = files(
-  'bindings/qml/QmlCachedState.cpp',
-  'bindings/qml/QmlCachedState.h',
-  'bindings/qml/QmlCore.cpp',
-  'bindings/qml/QmlCore.h',
-  'bindings/qml/QmlEventCode.h',
-  'bindings/qml/QmlItemListModel.cpp',
-  'bindings/qml/QmlItemListModel.h',
-  'bindings/qml/QmlItemManager.cpp',
-  'bindings/qml/QmlItemManager.h',
-  'bindings/qml/QmlNotifier.cpp',
-  'bindings/qml/QmlNotifier.h',
-  'bindings/qml/QmlSettings.cpp',
-  'bindings/qml/QmlSettings.h',
+  'bindings/qml/qml_cached_state.cpp',
+  'bindings/qml/qml_cached_state.h',
+  'bindings/qml/qml_core.cpp',
+  'bindings/qml/qml_core.h',
+  'bindings/qml/qml_event_code.h',
+  'bindings/qml/qml_item_list_model.cpp',
+  'bindings/qml/qml_item_list_model.h',
+  'bindings/qml/qml_item_manager.cpp',
+  'bindings/qml/qml_item_manager.h',
+  'bindings/qml/qml_notifier.cpp',
+  'bindings/qml/qml_notifier.h',
+  'bindings/qml/qml_settings.cpp',
+  'bindings/qml/qml_settings.h',
 )
 
 cloud_gtk_deps = [

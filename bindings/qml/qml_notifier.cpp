@@ -1,9 +1,9 @@
 
-#include "QmlNotifier.h"
+#include "qml_notifier.h"
 
 #include <QMetaObject>
 
-#include "QmlCore.h"
+#include "qml_core.h"
 #include "qt_json.h"
 
 QmlNotifier::QmlNotifier(QObject* parent)
